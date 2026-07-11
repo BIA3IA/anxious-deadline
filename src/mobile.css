@@ -1,0 +1,129 @@
+@media (max-width: 600px) {
+  .ritual {
+    min-height: 100dvh;
+  }
+
+  .altar {
+    justify-content: center;
+    padding: 56px 0 78px;
+  }
+
+  .threat-wrap {
+    width: min(90vw, 390px);
+    height: 82px;
+    margin-bottom: 12px;
+    display: grid;
+    place-items: center;
+  }
+
+  .threat {
+    width: 100%;
+    font-size: clamp(0.94rem, 4vw, 1.08rem);
+    line-height: 1.45;
+    letter-spacing: 0.1em;
+    text-wrap: balance;
+    color: #f0def5;
+    text-shadow:
+      0 0 8px #451260,
+      0 0 18px #a443d7;
+  }
+
+  .title {
+    font-size: clamp(4.3rem, 18vw, 6rem);
+    margin-bottom: 24px;
+    line-height: 0.72;
+  }
+
+  .countdown {
+    width: min(82vw, 350px);
+    grid-template-columns: repeat(2, minmax(90px, 1fr));
+    gap: 22px 30px;
+    padding: 8px 0;
+  }
+
+  .number-wrap {
+    height: 78px;
+  }
+  .number {
+    font-size: clamp(4.7rem, 18vw, 5.8rem);
+  }
+  .label {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-indent: 0.16em;
+  }
+
+  .audio,
+  .reduce-toggle,
+  .settings-trigger {
+    font-size: 0.82rem;
+    padding: 10px 13px;
+    letter-spacing: 0.1em;
+  }
+
+  .count-fire {
+    display: none;
+  }
+
+  .count-unit {
+    position: relative;
+  }
+  .count-unit::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 62%;
+    height: 46%;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse at 50% 60%,
+      rgba(196, 70, 255, 0.4),
+      rgba(157, 40, 220, 0.16) 50%,
+      transparent 78%
+    );
+    filter: blur(9px);
+    z-index: -1;
+  }
+
+  .date {
+    bottom: 34px;
+    width: 88vw;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+  .epitaph {
+    bottom: 13px;
+    font-size: 0.59rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 380px) {
+  .altar {
+    padding-top: 48px;
+  }
+  .threat-wrap {
+    height: 72px;
+    margin-bottom: 7px;
+  }
+  .threat {
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+  .title {
+    font-size: 4rem;
+    margin-bottom: 17px;
+  }
+  .countdown {
+    gap: 15px 22px;
+  }
+  .number-wrap {
+    height: 67px;
+  }
+  .number {
+    font-size: 4.15rem;
+  }
+}
