@@ -657,9 +657,6 @@ body {
     min-width: 52px;
     min-height: 52px;
   }
-  .audio span {
-    display: none;
-  }
 }
 
 @media (hover: none), (pointer: coarse) {

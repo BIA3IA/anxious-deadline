@@ -4,7 +4,7 @@
   }
 
   .cat-easter-egg p {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
   }
 
   .cat-easter-egg {
@@ -75,7 +75,7 @@
 
   .threat {
     width: 100%;
-    font-size: clamp(1.05rem, 4.8vw, 1.22rem);
+    font-size: clamp(1.15rem, 5.2vw, 1.34rem);
     line-height: 1.45;
     letter-spacing: 0.1em;
     text-wrap: balance;
@@ -106,7 +106,7 @@
   }
   .label {
     margin-top: 6px;
-    font-size: clamp(0.78rem, 3.8vw, 0.92rem);
+    font-size: clamp(0.88rem, 4vw, 1rem);
     letter-spacing: 0.16em;
     text-indent: 0.16em;
   }
@@ -114,8 +114,8 @@
   .audio,
   .settings-trigger {
     min-height: 52px;
-    padding: 13px 16px;
-    font-size: 0.94rem;
+    padding: 14px 18px;
+    font-size: 1rem;
     letter-spacing: 0.11em;
   }
 
@@ -148,13 +148,13 @@
   .date {
     bottom: 34px;
     width: 88vw;
-    font-size: 0.84rem;
+    font-size: 0.94rem;
     letter-spacing: 0.08em;
     line-height: 1.35;
   }
   .epitaph {
     bottom: 13px;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     letter-spacing: 0.08em;
     line-height: 1.25;
   }
@@ -195,7 +195,7 @@
     margin-bottom: 7px;
   }
   .threat {
-    font-size: 0.96rem;
+    font-size: 1.05rem;
     line-height: 1.4;
   }
   .title {
