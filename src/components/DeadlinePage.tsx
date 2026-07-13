@@ -10,6 +10,7 @@ import { AudioControl } from './AudioControl';
 import { FinalSequence } from './FinalSequence';
 import { DeadlineSettingsPanel } from './DeadlineSettingsPanel';
 import { BackgroundAnomalies } from './BackgroundAnomalies';
+import { CatEasterEgg } from './CatEasterEgg';
 
 export function DeadlinePage() {
   const [settings, setSettings] = useDeadlineSettings();
@@ -102,6 +103,7 @@ export function DeadlinePage() {
       <p className="epitaph">Il tempo continua anche quando non stai guardando.</p>
       <AudioControl />
       <DeadlineSettingsPanel settings={settings} onSave={saveSettings} onReset={resetSettings} />
+      <CatEasterEgg reduced={reduced} />
       <CursorEffect pointer={pointer} reduced={reduced} />
       <AnimatePresence>
         {phase === 'passed' && <FinalSequence title={settings.title} />}

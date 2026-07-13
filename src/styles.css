@@ -44,9 +44,11 @@ body {
   left: var(--anomaly-left);
   top: var(--anomaly-top);
   display: block;
-  opacity: 0.22;
+  opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--anomaly-rotation)) scale(var(--anomaly-scale));
-  animation: anomaly-drift 7s ease-in-out var(--anomaly-delay) infinite alternate;
+  animation:
+    anomaly-appear 1.8s cubic-bezier(0.22, 1, 0.36, 1) var(--anomaly-delay) both,
+    anomaly-drift 7s ease-in-out calc(var(--anomaly-delay) + 1.8s) infinite alternate;
 }
 .anomaly-eye {
   width: 68px;
@@ -110,11 +112,24 @@ body {
 }
 @keyframes anomaly-drift {
   from {
-    opacity: 0.1;
+    translate: 0 0;
   }
   to {
-    opacity: 0.36;
     translate: 0 -14px;
+  }
+}
+@keyframes anomaly-appear {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    scale: 0.84;
+    transform: translate(-50%, -45%) rotate(var(--anomaly-rotation)) scale(var(--anomaly-scale));
+  }
+  to {
+    opacity: 0.25;
+    filter: blur(0);
+    scale: 1;
+    transform: translate(-50%, -50%) rotate(var(--anomaly-rotation)) scale(var(--anomaly-scale));
   }
 }
 .vignette {
@@ -389,6 +404,152 @@ body {
   background: #e9b6ff;
   box-shadow: 0 0 9px 3px #a128ff;
 }
+.cat-easter-egg {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  width: 154px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  translate: -50% -50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.cat-easter-egg:focus-visible {
+  outline: 2px solid #edc6ff;
+  outline-offset: 5px;
+}
+.cat-easter-egg p {
+  width: max-content;
+  max-width: min(290px, 74vw);
+  margin: 0 0 10px -68px;
+  padding: 10px 12px;
+  border: 1px solid rgba(212, 133, 252, 0.58);
+  background: rgba(20, 4, 29, 0.86);
+  color: #edd8f4;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 9px rgba(192, 82, 244, 0.58);
+  box-shadow: 0 0 22px rgba(112, 30, 158, 0.48);
+}
+.cat-edge-left p {
+  position: absolute;
+  top: 50%;
+  left: 132px;
+  width: min(210px, 60vw);
+  margin: 0;
+  translate: 0 -50%;
+  text-align: left;
+}
+.cat-edge-top p {
+  order: 2;
+  margin: 10px 0 0 -68px;
+}
+.cat-edge-top {
+  translate: -50% 0;
+}
+.cat-edge-bottom {
+  translate: -50% -100%;
+}
+.cat-edge-left {
+  translate: -35% -50%;
+}
+.cat-edge-right {
+  translate: -65% -50%;
+}
+.cat-edge-right p {
+  position: absolute;
+  top: 50%;
+  right: 132px;
+  width: min(210px, 60vw);
+  margin: 0;
+  translate: 0 -50%;
+  text-align: right;
+}
+.cat-edge-left p::after,
+.cat-edge-right p::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  translate: 0 -50%;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+.cat-edge-left p::after {
+  left: -11px;
+  border-right: 11px solid rgba(212, 133, 252, 0.58);
+}
+.cat-edge-right p::after {
+  right: -11px;
+  border-left: 11px solid rgba(212, 133, 252, 0.58);
+}
+.oracle-cat {
+  position: relative;
+  width: 124px;
+  height: 72px;
+  margin: 0 auto;
+  border: 2px solid rgba(205, 118, 248, 0.9);
+  border-radius: 48% 48% 38% 38%;
+  background: radial-gradient(ellipse at 50% 115%, #542075, #180720 67%);
+  box-shadow:
+    0 0 26px rgba(173, 53, 235, 0.75),
+    inset 0 -10px 16px rgba(80, 16, 116, 0.8);
+  transform: rotate(var(--cat-rotation));
+  transition: transform 0.35s ease;
+}
+.cat-ear {
+  position: absolute;
+  top: -29px;
+  width: 38px;
+  height: 40px;
+  border: 2px solid rgba(205, 118, 248, 0.9);
+  background: #20082d;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 0 7px rgba(190, 72, 246, 0.95))
+    drop-shadow(0 0 15px rgba(133, 37, 191, 0.65));
+}
+.cat-ear-left {
+  left: 7px;
+  rotate: -12deg;
+}
+.cat-ear-right {
+  right: 7px;
+  rotate: 12deg;
+}
+.cat-eye {
+  position: absolute;
+  top: 28px;
+  width: 17px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f0beff;
+  box-shadow: 0 0 10px 3px #bf4df6;
+}
+.cat-eye::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 7px;
+  width: 3px;
+  border-radius: 50%;
+  background: #16031e;
+}
+.cat-eye-left {
+  left: 29px;
+}
+.cat-eye-right {
+  right: 29px;
+}
 .eye {
   position: absolute;
   z-index: 6;
@@ -527,8 +688,8 @@ body {
   .audio {
     right: 12px;
     top: 12px;
-    min-width: 44px;
-    min-height: 44px;
+    min-width: 52px;
+    min-height: 52px;
   }
   .audio span {
     display: none;

@@ -3,6 +3,10 @@
     display: none;
   }
 
+  .cat-easter-egg p {
+    font-size: 0.78rem;
+  }
+
   body {
     overflow: auto;
     overflow-x: hidden;
@@ -28,7 +32,7 @@
 
   .threat {
     width: 100%;
-    font-size: clamp(0.94rem, 4vw, 1.08rem);
+    font-size: clamp(1.05rem, 4.8vw, 1.22rem);
     line-height: 1.45;
     letter-spacing: 0.1em;
     text-wrap: balance;
@@ -59,7 +63,7 @@
   }
   .label {
     margin-top: 6px;
-    font-size: clamp(0.68rem, 3.5vw, 0.82rem);
+    font-size: clamp(0.78rem, 3.8vw, 0.92rem);
     letter-spacing: 0.16em;
     text-indent: 0.16em;
   }
@@ -67,9 +71,10 @@
   .audio,
   .reduce-toggle,
   .settings-trigger {
-    font-size: 0.82rem;
-    padding: 10px 13px;
-    letter-spacing: 0.1em;
+    min-height: 52px;
+    padding: 13px 16px;
+    font-size: 0.94rem;
+    letter-spacing: 0.11em;
   }
 
   .count-fire {
@@ -101,13 +106,13 @@
   .date {
     bottom: 34px;
     width: 88vw;
-    font-size: 0.74rem;
+    font-size: 0.84rem;
     letter-spacing: 0.08em;
     line-height: 1.35;
   }
   .epitaph {
     bottom: 13px;
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 0.08em;
     line-height: 1.25;
   }
@@ -148,7 +153,7 @@
     margin-bottom: 7px;
   }
   .threat {
-    font-size: 0.84rem;
+    font-size: 0.96rem;
     line-height: 1.4;
   }
   .title {

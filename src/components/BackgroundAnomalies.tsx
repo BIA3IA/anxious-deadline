@@ -23,7 +23,7 @@ function createAnomalies() {
       top: 8 + Math.random() * 82,
       rotation: -28 + Math.random() * 56,
       scale: 0.65 + Math.random() * 0.8,
-      delay: -Math.random() * 7,
+      delay: Math.random() * 4,
     }),
   );
 }

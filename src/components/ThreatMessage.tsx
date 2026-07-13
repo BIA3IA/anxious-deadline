@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { threats, universalThreats, type Phase } from '../deadlineConfig';
+import { surrealThreats, threats, universalThreats, type Phase } from '../deadlineConfig';
 import type { TimeLeft } from '../hooks';
 function phrase(phase: Phase, time: TimeLeft) {
   const dynamic = [
@@ -9,7 +9,7 @@ function phrase(phase: Phase, time: TimeLeft) {
     `Questo secondo non tornerà.`,
     `Quando il countdown arriverà a zero, lei arriverà a te.`,
   ];
-  const pool = [...threats[phase], ...universalThreats, ...dynamic];
+  const pool = [...threats[phase], ...universalThreats, ...surrealThreats, ...dynamic];
   return pool[Math.floor(Math.random() * pool.length)];
 }
 export function ThreatMessage({ phase, time }: { phase: Phase; time: TimeLeft }) {

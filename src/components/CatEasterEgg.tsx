@@ -1,0 +1,234 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+
+const baseMessages = [
+  'Il gatto ha già consegnato.',
+  'Non guardare dietro le pagine.',
+  'Le nove vite non bastano.',
+  'Ha studiato mentre dormivi.',
+  'Dice che la data è sbagliata.',
+  'Il gatto conosce la risposta. Non la tua.',
+  'Ha corretto il tuo sogno in rosso.',
+  'L’orologio miagola solo quando sei in ritardo.',
+  'La penna sa dove hai esitato.',
+  'Hai chiuso il libro. Il libro no.',
+  'Anche i gatti hanno paura del lunedì.',
+  'Il corridoio fuori dall’aula è più lungo oggi.',
+  'Hai sentito il campanello? Non è ancora suonato.',
+  'Le risposte si sono nascoste sotto il divano.',
+  'Non era un ripasso. Era un addio.',
+  'Il gatto ha contato i tuoi caffè.',
+  'La tua agenda ha trattenuto il fiato.',
+  'Qualcuno ha sottolineato il silenzio.',
+  'La pagina 47 ti sta aspettando.',
+  'Non voltarti: ha già voltato lei.',
+  'La sveglia suonerà anche se non dormi.',
+  'C’è una formula sul soffitto. Non guardarla.',
+  'Il tempo non passa. Ti osserva.',
+  'Il gatto dice che manca una risposta.',
+  'Quel rumore era il tuo ultimo minuto.',
+  'La tastiera ricorda ogni cancellazione.',
+  'Hai studiato abbastanza per essere inquieto.',
+  'Le ore hanno imparato il tuo nome.',
+  'Il tuo evidenziatore è rimasto acceso.',
+  'L’esame sa che stai contando.',
+  'Non fidarti dei minuti pari.',
+  'Il gatto ha visto la correzione.',
+  'C’è una sedia vuota che prende appunti.',
+  'Le pagine girano anche senza vento.',
+  'Hai dimenticato qualcosa. Forse il sonno.',
+  'L’aula è già aperta da ieri.',
+  'Il gatto ti ha lasciato una zampa sul calendario.',
+  'L’ultima domanda non è ancora stata scritta.',
+  'Qualcosa ripete il tuo nome in corsivo.',
+  'La notte ha evidenziato il capitolo sbagliato.',
+  'Non è ansia. È il countdown che respira.',
+  'Il gatto non sbatte le palpebre per solidarietà.',
+  'Le tue note hanno iniziato a bisbigliare.',
+  'Quella data non si può spostare. Nemmeno di un secondo.',
+  'Hai ancora tempo. È questo il problema.',
+];
+
+const catSubjects = [
+  'Il gatto',
+  'La sua ombra',
+  'La ciotola vuota',
+  'Il pelo sul quaderno',
+  'La zampa sul calendario',
+  'Il miagolio nel corridoio',
+  'La ciotola sotto la scrivania',
+  'Il gatto che non possiedi',
+  'La coda dietro la porta',
+  'Il riflesso del gatto',
+  'Il gatto della biblioteca',
+  'La sua nona vita',
+  'Il gatto nella foto',
+  'La zampa sul vetro',
+  'Il gatto che hai sognato',
+  'Il pelo viola sul libro',
+  'La sua ombra sul soffitto',
+  'Il gatto fuori dalla finestra',
+];
+
+const catPredicates = [
+  'ha già letto la soluzione',
+  'ha scelto il capitolo da sacrificare',
+  'sta facendo le fusa al countdown',
+  'sa perché la sveglia suona prima di te',
+  'ha nascosto una risposta sotto il divano',
+  'non vuole guardare la data',
+  'ha lasciato impronte nell’ultima pagina',
+  'ti ha sentito dire “domani”',
+  'sta contando i tuoi respiri',
+  'ha chiesto all’orologio di rallentare',
+  'non crede nella pausa pranzo',
+  'ha trovato il tuo paragrafo preferito',
+  'dice che il silenzio è una domanda',
+  'ha dormito sul programma d’esame',
+  'sta aspettando la campanella sbagliata',
+  'conosce il nome della prossima distrazione',
+  'ha visto la porta aprirsi da sola',
+  'non ha intenzione di spiegarsi',
+];
+
+const messages = [
+  ...baseMessages,
+  ...catSubjects.flatMap(subject => catPredicates.map(predicate => `${subject} ${predicate}.`)),
+];
+
+type Edge = 'top' | 'right' | 'bottom' | 'left';
+type Visit = {
+  message: string;
+  edge: Edge;
+  left: number;
+  top: number;
+  rotation: number;
+  enterX: number;
+  enterY: number;
+};
+
+function createVisit(): Visit {
+  const edge = (['top', 'right', 'bottom', 'left'] as const)[Math.floor(Math.random() * 4)];
+  const across = 30 + Math.random() * 40;
+  const message = messages[Math.floor(Math.random() * messages.length)];
+
+  if (edge === 'top') {
+    return { message, edge, left: across, top: -2, rotation: 180, enterX: 0, enterY: -42 };
+  }
+  if (edge === 'right') {
+    return { message, edge, left: 100, top: across, rotation: -90, enterX: 42, enterY: 0 };
+  }
+  if (edge === 'left') {
+    return { message, edge, left: 0, top: across, rotation: 90, enterX: -42, enterY: 0 };
+  }
+  return { message, edge, left: across, top: 102, rotation: 0, enterX: 0, enterY: 42 };
+}
+
+export function CatEasterEgg({ reduced }: { reduced: boolean }) {
+  const [visit, setVisit] = useState<Visit | null>(null);
+
+  const playMeow = () => {
+    const AudioContextConstructor =
+      window.AudioContext ??
+      (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextConstructor) return;
+
+    const context = new AudioContextConstructor();
+    const voice = context.createOscillator();
+    const overtone = context.createOscillator();
+    const vibrato = context.createOscillator();
+    const gain = context.createGain();
+    const overtoneGain = context.createGain();
+    const vibratoGain = context.createGain();
+    const now = context.currentTime;
+
+    voice.type = 'triangle';
+    overtone.type = 'sine';
+    voice.frequency.setValueAtTime(390, now);
+    voice.frequency.exponentialRampToValueAtTime(690, now + 0.11);
+    voice.frequency.exponentialRampToValueAtTime(255, now + 0.58);
+    overtone.frequency.setValueAtTime(780, now);
+    overtone.frequency.exponentialRampToValueAtTime(1380, now + 0.11);
+    overtone.frequency.exponentialRampToValueAtTime(510, now + 0.58);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.14, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.09, now + 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+    overtoneGain.gain.value = 0.28;
+    vibrato.frequency.value = 7;
+    vibratoGain.gain.value = 13;
+    vibrato.connect(vibratoGain);
+    vibratoGain.connect(voice.frequency);
+    vibratoGain.connect(overtone.frequency);
+    voice.connect(gain);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(gain);
+    gain.connect(context.destination);
+    voice.start(now);
+    overtone.start(now);
+    vibrato.start(now);
+    voice.stop(now + 0.7);
+    overtone.stop(now + 0.7);
+    vibrato.stop(now + 0.7);
+    voice.addEventListener('ended', () => void context.close(), { once: true });
+    void context.resume();
+  };
+
+  useEffect(() => {
+    if (reduced) return;
+    let showTimer: number;
+    let hideTimer: number;
+
+    const scheduleVisit = () => {
+      showTimer = window.setTimeout(
+        () => {
+          setVisit(createVisit());
+          hideTimer = window.setTimeout(() => {
+            setVisit(null);
+            scheduleVisit();
+          }, 6200);
+        },
+        10000 + Math.random() * 20000,
+      );
+    };
+
+    scheduleVisit();
+    return () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, [reduced]);
+
+  return (
+    <AnimatePresence>
+      {visit && (
+        <motion.button
+          type="button"
+          className={`cat-easter-egg cat-edge-${visit.edge}`}
+          style={
+            {
+              left: `${visit.left}%`,
+              top: `${visit.top}%`,
+              '--cat-rotation': `${visit.rotation}deg`,
+            } as React.CSSProperties
+          }
+          initial={{ opacity: 0, x: visit.enterX, y: visit.enterY, scale: 0.86 }}
+          animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+          exit={{ opacity: 0, x: visit.enterX * 0.6, y: visit.enterY * 0.6, scale: 0.92 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+          aria-live="polite"
+          aria-label="Il gatto oracolo miagola"
+          onClick={playMeow}
+        >
+          <p>{visit.message}</p>
+          <div className="oracle-cat" aria-hidden="true">
+            <i className="cat-ear cat-ear-left" />
+            <i className="cat-ear cat-ear-right" />
+            <i className="cat-eye cat-eye-left" />
+            <i className="cat-eye cat-eye-right" />
+          </div>
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}

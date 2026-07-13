@@ -101,6 +101,52 @@ export const universalThreats = [
   'Qualcosa nell’ombra ha appena aperto il programma.',
 ];
 
+const surrealSubjects = [
+  'Il calendario',
+  'La pagina lasciata aperta',
+  'Il corridoio vuoto',
+  'La tua ultima nota',
+  'Il margine del quaderno',
+  'La sedia davanti a te',
+  'L’ora che manca',
+  'Il capitolo saltato',
+  'La lampada accesa',
+  'Il tavolo della biblioteca',
+  'La parentesi dimenticata',
+  'Il caffè ormai freddo',
+  'La sveglia di domani',
+  'Il foglio bianco',
+  'La data sul display',
+  'La risposta cancellata',
+  'Il silenzio della stanza',
+  'La penna sul bordo',
+];
+
+const surrealPredicates = [
+  'ha imparato il tuo nome completo',
+  'sta leggendo la pagina prima di te',
+  'ha lasciato un segno nel posto sbagliato',
+  'non vuole più restare immobile',
+  'conosce la domanda che non hai ripassato',
+  'ha contato le volte in cui hai detto “dopo”',
+  'si è svegliato cinque minuti fa',
+  'non compare nel programma, ma arriverà lo stesso',
+  'ha chiesto informazioni sul tuo sonno',
+  'sta aspettando che tu chiuda gli occhi',
+  'ricorda ogni parola letta troppo in fretta',
+  'ha cambiato posto mentre guardavi altrove',
+  'sa quale capitolo stai evitando',
+  'ha iniziato a fare domande sottovoce',
+  'si è fermato esattamente un secondo troppo tardi',
+  'ha promesso di non dirlo alle lancette',
+  'sta tenendo il conto al posto tuo',
+  'ha trovato una scorciatoia verso lunedì',
+];
+
+export const surrealThreats = surrealSubjects.flatMap(subject =>
+  surrealPredicates.map(predicate => `${subject} ${predicate}.`),
+);
+
 export const threats: Record<Phase, string[]> = {
   distant: [
     'Lei non dimentica.',
