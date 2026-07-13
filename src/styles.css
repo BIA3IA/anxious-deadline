@@ -366,7 +366,7 @@ body {
   background: #e9b6ff;
   box-shadow: 0 0 9px 3px #a128ff;
 }
-.cat-easter-egg {
+.cat-apparition {
   position: absolute;
   z-index: 8;
   display: flex;
@@ -380,11 +380,11 @@ body {
   cursor: pointer;
   touch-action: manipulation;
 }
-.cat-easter-egg:focus-visible {
+.cat-apparition:focus-visible {
   outline: 2px solid #edc6ff;
   outline-offset: 5px;
 }
-.cat-easter-egg p {
+.cat-apparition p {
   width: max-content;
   max-width: min(290px, 74vw);
   margin: 0 0 10px -68px;

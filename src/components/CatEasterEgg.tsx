@@ -129,7 +129,7 @@ function createVisit(): Visit {
   return { message, edge, left: across, top: 102, rotation: 0, enterX: 0, enterY: 42 };
 }
 
-export function CatEasterEgg({ reduced }: { reduced: boolean }) {
+export function CatApparition({ reduced }: { reduced: boolean }) {
   const [visit, setVisit] = useState<Visit | null>(null);
 
   const playMeow = () => {
@@ -214,7 +214,7 @@ export function CatEasterEgg({ reduced }: { reduced: boolean }) {
       {visit && (
         <motion.button
           type="button"
-          className={`cat-easter-egg cat-edge-${visit.edge}`}
+          className={`cat-apparition cat-edge-${visit.edge}`}
           style={
             {
               left: `${visit.left}%`,

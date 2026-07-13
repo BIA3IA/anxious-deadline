@@ -5,7 +5,7 @@ import { useCountdown, useDeadlinePhase, useDeadlineSettings, useReducedMotion }
 import { Atmosphere } from './Atmosphere';
 import { AudioControl } from './AudioControl';
 import { BackgroundAnomalies } from './BackgroundAnomalies';
-import { CatEasterEgg } from './CatEasterEgg';
+import { CatApparition } from './CatEasterEgg';
 import { Countdown } from './Countdown';
 import { CursorEffect } from './CursorEffect';
 import { DeadlineSettingsPanel } from './DeadlineSettingsPanel';
@@ -102,7 +102,7 @@ export function DeadlinePage() {
       <p className="epitaph">Il tempo continua anche quando non stai guardando.</p>
       <AudioControl />
       <DeadlineSettingsPanel settings={settings} onSave={saveSettings} onReset={resetSettings} />
-      <CatEasterEgg reduced={reduced} />
+      <CatApparition reduced={reduced} />
       <CursorEffect pointer={pointer} reduced={reduced} />
       <AnimatePresence>
         {phase === 'passed' && <FinalSequence title={settings.title} />}
