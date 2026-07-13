@@ -67,6 +67,7 @@ export function LateJumpscare() {
     };
 
     const arm = () => {
+      if (context || timeout !== undefined) return;
       const AudioContextConstructor =
         window.AudioContext ??
         (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -82,7 +83,7 @@ export function LateJumpscare() {
     return () => {
       window.removeEventListener('pointerdown', arm);
       window.removeEventListener('keydown', arm);
-      if (timeout) window.clearTimeout(timeout);
+      if (timeout !== undefined) window.clearTimeout(timeout);
       void context?.close();
     };
   }, []);
