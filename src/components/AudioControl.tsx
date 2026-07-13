@@ -1,16 +1,26 @@
-import { useRef, useState } from 'react';
-import { deadline } from '../deadlineConfig';
+import { useEffect, useRef, useState } from 'react';
 export function AudioControl() {
   const [on, setOn] = useState(false);
   const audio = useRef<AudioContext | null>(null);
-  const toggle = () => {
+  useEffect(() => {
+    return () => {
+      void audio.current?.close();
+    };
+  }, []);
+
+  const toggle = async () => {
     if (on) {
       audio.current?.close();
       audio.current = null;
       setOn(false);
       return;
     }
-    const a = new AudioContext(),
+    const AudioContextConstructor =
+      window.AudioContext ??
+      (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextConstructor) return;
+
+    const a = new AudioContextConstructor(),
       o = a.createOscillator(),
       g = a.createGain(),
       l = a.createOscillator();
@@ -24,6 +34,7 @@ export function AudioControl() {
     g.connect(a.destination);
     o.start();
     l.start();
+    await a.resume();
     audio.current = a;
     setOn(true);
   };

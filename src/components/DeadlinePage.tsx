@@ -9,6 +9,7 @@ import { CursorEffect } from './CursorEffect';
 import { AudioControl } from './AudioControl';
 import { FinalSequence } from './FinalSequence';
 import { DeadlineSettingsPanel } from './DeadlineSettingsPanel';
+import { BackgroundAnomalies } from './BackgroundAnomalies';
 
 export function DeadlinePage() {
   const [settings, setSettings] = useDeadlineSettings();
@@ -56,12 +57,16 @@ export function DeadlinePage() {
   return (
     <main
       className={`ritual phase-${phase} ${reduced ? 'reduced' : ''} anomaly-${anomaly}`}
-      onPointerMove={e =>
-        setPointer({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight })
-      }
-      onPointerLeave={leave}
+      onPointerMove={e => {
+        if (e.pointerType !== 'mouse') return;
+        setPointer({ x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight });
+      }}
+      onPointerLeave={e => {
+        if (e.pointerType === 'mouse') leave();
+      }}
     >
       <Atmosphere pointer={pointer} phase={phase} reduced={reduced} />
+      <BackgroundAnomalies reduced={reduced} />
       <div className="vignette" />
       <div className="noise" />
       <div className="glitch-lines" />
