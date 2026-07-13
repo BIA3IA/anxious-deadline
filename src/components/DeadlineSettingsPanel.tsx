@@ -1,5 +1,5 @@
-import { FormEvent, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { type FormEvent, useState } from 'react';
 import type { DeadlineSettings } from '../deadlineConfig';
 import './settings.css';
 
@@ -35,7 +35,12 @@ export function DeadlineSettingsPanel({
   };
   return (
     <div className="settings">
-      <button className="settings-trigger" onClick={() => setOpen(!open)} aria-expanded={open}>
+      <button
+        type="button"
+        className="settings-trigger"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
         ⌁ impostazioni
       </button>
       <AnimatePresence>

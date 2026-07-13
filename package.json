@@ -14,7 +14,6 @@
   "dependencies": {
     "@vitejs/plugin-react": "latest",
     "framer-motion": "latest",
-    "gsap": "latest",
     "react": "latest",
     "react-dom": "latest",
     "vite": "latest"

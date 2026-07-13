@@ -13,6 +13,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "tsBuildInfoFile": "./.tsbuild/tsconfig.tsbuildinfo",
     "jsx": "react-jsx"
   },
   "include": ["src"],

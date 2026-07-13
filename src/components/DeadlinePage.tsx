@@ -1,22 +1,22 @@
-import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { deadline, resetDeadlineSettings, saveDeadlineSettings } from '../deadlineConfig';
 import { useCountdown, useDeadlinePhase, useDeadlineSettings, useReducedMotion } from '../hooks';
 import { Atmosphere } from './Atmosphere';
-import { Countdown } from './Countdown';
-import { ThreatMessage } from './ThreatMessage';
-import { CursorEffect } from './CursorEffect';
 import { AudioControl } from './AudioControl';
-import { FinalSequence } from './FinalSequence';
-import { DeadlineSettingsPanel } from './DeadlineSettingsPanel';
 import { BackgroundAnomalies } from './BackgroundAnomalies';
 import { CatEasterEgg } from './CatEasterEgg';
+import { Countdown } from './Countdown';
+import { CursorEffect } from './CursorEffect';
+import { DeadlineSettingsPanel } from './DeadlineSettingsPanel';
+import { FinalSequence } from './FinalSequence';
+import { ThreatMessage } from './ThreatMessage';
 
 export function DeadlinePage() {
   const [settings, setSettings] = useDeadlineSettings();
   const time = useCountdown(settings.date);
   const phase = useDeadlinePhase(time);
-  const [reduced] = useReducedMotion();
+  const reduced = useReducedMotion();
   const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
   const [anomaly, setAnomaly] = useState('');
   useEffect(() => {
@@ -70,7 +70,6 @@ export function DeadlinePage() {
       <BackgroundAnomalies reduced={reduced} />
       <div className="vignette" />
       <div className="noise" />
-      <div className="glitch-lines" />
       <section
         className="altar"
         style={

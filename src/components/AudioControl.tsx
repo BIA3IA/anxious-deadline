@@ -40,6 +40,7 @@ export function AudioControl() {
   };
   return (
     <button
+      type="button"
       className="audio"
       onClick={toggle}
       aria-pressed={on}

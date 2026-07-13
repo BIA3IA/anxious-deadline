@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Phase } from '../deadlineConfig';
 import { usePageVisible } from '../hooks';
+
 type Props = { pointer: { x: number; y: number }; phase: Phase; reduced: boolean };
 type Particle = { x: number; y: number; s: number; v: number; a: number; h: number };
 export function Atmosphere({ pointer, phase, reduced }: Props) {
@@ -9,8 +10,9 @@ export function Atmosphere({ pointer, phase, reduced }: Props) {
   pointerRef.current = pointer;
   const visible = usePageVisible();
   useEffect(() => {
-    const c = ref.current!;
-    const ctx = c.getContext('2d')!;
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
     const small = innerWidth < 700;
     const n = reduced ? 12 : small ? 34 : 76;
     const particles: Particle[] = Array.from({ length: n }, () => ({
@@ -29,10 +31,10 @@ export function Atmosphere({ pointer, phase, reduced }: Props) {
       const dpr = Math.min(devicePixelRatio, 2);
       w = innerWidth;
       h = innerHeight;
-      c.width = w * dpr;
-      c.height = h * dpr;
-      c.style.width = w + 'px';
-      c.style.height = h + 'px';
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
@@ -96,5 +98,5 @@ export function Atmosphere({ pointer, phase, reduced }: Props) {
       window.removeEventListener('resize', resize);
     };
   }, [phase, reduced, visible]);
-  return <canvas ref={ref} className="atmosphere" aria-hidden="true" />;
+  return <canvas ref={ref} className="atmosphere" />;
 }

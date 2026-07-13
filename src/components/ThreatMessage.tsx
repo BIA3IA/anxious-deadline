@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { surrealThreats, threats, universalThreats, type Phase } from '../deadlineConfig';
+import { useEffect, useState } from 'react';
+import { type Phase, surrealThreats, threats, universalThreats } from '../deadlineConfig';
 import type { TimeLeft } from '../hooks';
+
 function phrase(phase: Phase, time: TimeLeft) {
   const dynamic = [
     `Mancano ancora ${time.days} giorni. Per ora.`,

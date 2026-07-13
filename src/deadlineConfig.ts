@@ -4,16 +4,8 @@ export const DEADLINE_STORAGE_KEY = 'l-esame-deadline-settings';
 export const deadline = {
   title: 'L’ESAME',
   date: '2026-07-20T09:00:00',
-  colors: {
-    void: '#050208',
-    violet: '#4d176f',
-    electric: '#b047ff',
-    magenta: '#ef39c7',
-    ash: '#dfd8e4',
-  },
   thresholds: { near: 14, imminent: 7, critical: 3, finalHours: 24, lastHour: 1 },
   anomalyEvery: [16000, 36000] as [number, number],
-  audio: { enabled: true, volume: 0.12 },
 };
 
 export function loadDeadlineSettings(): DeadlineSettings {

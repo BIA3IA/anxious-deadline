@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Phase } from '../deadlineConfig';
 import type { TimeLeft } from '../hooks';
+
 const labels = ['GIORNI', 'ORE', 'MINUTI', 'SECONDI'] as const;
 function Unit({ value, label, reduced }: { value: number; label: string; reduced: boolean }) {
   const content = String(value).padStart(2, '0');
@@ -37,6 +38,7 @@ export function Countdown({
   return (
     <div
       className={`countdown ${phase}`}
+      role="timer"
       aria-label={`${time.days} giorni, ${time.hours} ore, ${time.minutes} minuti, ${time.seconds} secondi`}
     >
       <div className="fire count-fire" aria-hidden="true">

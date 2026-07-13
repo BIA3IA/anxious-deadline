@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  type DeadlineSettings,
   deadline,
   loadDeadlineSettings,
-  type DeadlineSettings,
   type Phase,
 } from './deadlineConfig';
 
@@ -52,7 +52,15 @@ export function useReducedMotion() {
   const [reduced, setReduced] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   );
-  return [reduced, setReduced] as const;
+  useEffect(() => {
+    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!query) return;
+    const update = () => setReduced(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return reduced;
 }
 export function usePageVisible() {
   const [visible, setVisible] = useState(!document.hidden);
@@ -62,8 +70,4 @@ export function usePageVisible() {
     return () => document.removeEventListener('visibilitychange', fn);
   }, []);
   return visible;
-}
-export function useInitialTime() {
-  const ref = useRef(getTime());
-  return ref.current;
 }
