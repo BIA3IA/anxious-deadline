@@ -371,7 +371,7 @@ body {
   z-index: 8;
   display: flex;
   flex-direction: column;
-  width: 154px;
+  width: 180px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -386,16 +386,16 @@ body {
 }
 .cat-apparition p {
   width: fit-content;
-  max-width: min(220px, 22vw);
-  margin: 0 0 8px -62px;
-  padding: 8px 10px;
+  max-width: min(270px, 24vw);
+  margin: 0 0 10px -74px;
+  padding: 10px 12px;
   border: 1px solid rgba(212, 133, 252, 0.58);
   background: rgba(20, 4, 29, 0.86);
   color: #edd8f4;
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
   text-align: center;
   text-transform: uppercase;
   text-shadow: 0 0 9px rgba(192, 82, 244, 0.58);
@@ -404,16 +404,16 @@ body {
 .cat-edge-left p {
   position: absolute;
   top: 50%;
-  left: 132px;
+  left: 160px;
   width: fit-content;
-  max-width: min(220px, 22vw);
+  max-width: min(270px, 24vw);
   margin: 0;
   translate: 0 -50%;
   text-align: left;
 }
 .cat-edge-top p {
   order: 2;
-  margin: 8px 0 0 -62px;
+  margin: 10px 0 0 -74px;
 }
 .cat-edge-top {
   translate: -50% 0;
@@ -430,9 +430,9 @@ body {
 .cat-edge-right p {
   position: absolute;
   top: 50%;
-  right: 132px;
+  right: 160px;
   width: fit-content;
-  max-width: min(220px, 22vw);
+  max-width: min(270px, 24vw);
   margin: 0;
   translate: 0 -50%;
   text-align: right;
@@ -458,8 +458,8 @@ body {
 }
 .oracle-cat {
   position: relative;
-  width: 124px;
-  height: 72px;
+  width: 150px;
+  height: 88px;
   margin: 0 auto;
   border: 2px solid rgba(205, 118, 248, 0.9);
   border-radius: 48% 48% 38% 38%;
@@ -472,26 +472,26 @@ body {
 }
 .cat-ear {
   position: absolute;
-  top: -29px;
-  width: 38px;
-  height: 40px;
+  top: -35px;
+  width: 46px;
+  height: 48px;
   border: 2px solid rgba(205, 118, 248, 0.9);
   background: #20082d;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .cat-ear-left {
-  left: 7px;
+  left: 9px;
   rotate: -12deg;
 }
 .cat-ear-right {
-  right: 7px;
+  right: 9px;
   rotate: 12deg;
 }
 .cat-eye {
   position: absolute;
-  top: 28px;
-  width: 17px;
-  height: 11px;
+  top: 34px;
+  width: 20px;
+  height: 13px;
   border-radius: 50%;
   background: #f0beff;
   box-shadow: 0 0 10px 3px #bf4df6;
@@ -501,45 +501,16 @@ body {
   position: absolute;
   top: 1px;
   bottom: 1px;
-  left: 7px;
+  left: 8px;
   width: 3px;
   border-radius: 50%;
   background: #16031e;
 }
 .cat-eye-left {
-  left: 29px;
+  left: 35px;
 }
 .cat-eye-right {
-  right: 29px;
-}
-.eye {
-  position: absolute;
-  z-index: 6;
-  top: 21%;
-  left: 22%;
-  width: 76px;
-  height: 38px;
-  border: 2px solid #c37cff;
-  border-radius: 100%;
-  transform: rotate(-14deg);
-  box-shadow: 0 0 30px #8233bd;
-  animation: eye 0.8s ease-out forwards;
-}
-.eye span {
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #17041d;
-  border: 3px solid #f0b2ff;
-  top: 8px;
-  left: 27px;
-}
-@keyframes eye {
-  to {
-    opacity: 0;
-    transform: rotate(-14deg) scale(1.8);
-  }
+  right: 35px;
 }
 .leave-message {
   position: absolute;

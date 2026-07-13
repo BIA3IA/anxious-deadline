@@ -26,9 +26,7 @@ export function DeadlinePage() {
       const [a, b] = deadline.anomalyEvery;
       timer = window.setTimeout(
         () => {
-          setAnomaly(
-            ['eye', 'tilt', 'scratch', 'blackout', 'symbols'][Math.floor(Math.random() * 5)],
-          );
+          setAnomaly(['tilt', 'scratch', 'blackout', 'symbols'][Math.floor(Math.random() * 4)]);
           window.setTimeout(() => setAnomaly(''), 850);
           schedule();
         },
@@ -107,11 +105,6 @@ export function DeadlinePage() {
       <AnimatePresence>
         {phase === 'passed' && <FinalSequence title={settings.title} />}
       </AnimatePresence>
-      {anomaly === 'eye' && (
-        <div className="eye" aria-hidden="true">
-          <span />
-        </div>
-      )}
       {anomaly === 'leave' && <div className="leave-message">Dove credi di andare?</div>}
     </main>
   );
