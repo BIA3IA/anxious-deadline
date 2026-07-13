@@ -654,8 +654,8 @@ body {
   .audio {
     right: 12px;
     top: 12px;
-    min-width: 52px;
-    min-height: 52px;
+    min-width: 44px;
+    min-height: 44px;
   }
 }
 

@@ -92,31 +92,31 @@
   }
 
   .countdown {
-    width: min(82vw, 350px);
-    grid-template-columns: repeat(2, minmax(90px, 1fr));
-    gap: clamp(14px, 3dvh, 22px) clamp(22px, 8vw, 30px);
+    width: min(94vw, 520px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
     padding: 4px 0;
   }
 
   .number-wrap {
-    height: clamp(64px, 12dvh, 78px);
+    height: clamp(54px, 10dvh, 68px);
   }
   .number {
-    font-size: clamp(4.7rem, 18vw, 5.8rem);
+    font-size: clamp(2.85rem, 13vw, 4.2rem);
   }
   .label {
     margin-top: 6px;
-    font-size: clamp(0.88rem, 4vw, 1rem);
-    letter-spacing: 0.16em;
-    text-indent: 0.16em;
+    font-size: clamp(0.64rem, 2.9vw, 0.8rem);
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
   }
 
   .audio,
   .settings-trigger {
-    min-height: 52px;
-    padding: 14px 18px;
-    font-size: 1rem;
-    letter-spacing: 0.11em;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    letter-spacing: 0.1em;
   }
 
   .count-fire {
@@ -146,17 +146,19 @@
   }
 
   .date {
-    bottom: 34px;
+    bottom: clamp(82px, 11dvh, 108px);
     width: 88vw;
     font-size: 0.94rem;
     letter-spacing: 0.08em;
-    line-height: 1.35;
+    line-height: 1.5;
+    text-align: center;
   }
   .epitaph {
-    bottom: 13px;
+    bottom: 20px;
+    width: 90vw;
     font-size: 0.9rem;
     letter-spacing: 0.08em;
-    line-height: 1.25;
+    line-height: 1.4;
   }
 
   .final {
@@ -203,13 +205,13 @@
     margin-bottom: 17px;
   }
   .countdown {
-    gap: 15px 22px;
+    gap: 6px;
   }
   .number-wrap {
-    height: 67px;
+    height: 54px;
   }
   .number {
-    font-size: 4.15rem;
+    font-size: 2.85rem;
   }
 }
 
@@ -224,12 +226,13 @@
   }
 
   .date {
-    bottom: 28px;
+    bottom: 54px;
     font-size: 0.58rem;
   }
 
   .epitaph {
     bottom: 9px;
+    font-size: 0.68rem;
   }
 }
 
