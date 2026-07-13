@@ -4,7 +4,12 @@
   }
 
   .cat-apparition p {
-    font-size: 0.9rem;
+    width: fit-content;
+    max-width: 46vw;
+    padding: 7px 9px;
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
   }
 
   .cat-apparition {
@@ -44,10 +49,14 @@
 
   .cat-edge-left p {
     left: 112px;
+    width: fit-content;
+    max-width: 46vw;
   }
 
   .cat-edge-right p {
     right: 112px;
+    width: fit-content;
+    max-width: 46vw;
   }
 
   body {
@@ -100,11 +109,14 @@
 
   .number-wrap {
     height: clamp(54px, 10dvh, 68px);
+    overflow: visible;
   }
   .number {
     font-size: clamp(2.85rem, 13vw, 4.2rem);
   }
   .label {
+    position: relative;
+    z-index: 1;
     margin-top: 6px;
     font-size: clamp(0.64rem, 2.9vw, 0.8rem);
     letter-spacing: 0.1em;
