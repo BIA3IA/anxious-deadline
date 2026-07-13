@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { type FormEvent, useState } from 'react';
-import type { DeadlineSettings } from '../deadlineConfig';
+import { type DeadlineSettings, deadline } from '../deadlineConfig';
 import './settings.css';
 
 function toLocalInput(date: string) {
@@ -29,8 +29,8 @@ export function DeadlineSettingsPanel({
   };
   const reset = () => {
     onReset();
-    setTitle('L’ESAME');
-    setDate(toLocalInput('2026-07-20T09:00:00'));
+    setTitle(deadline.title);
+    setDate(toLocalInput(deadline.date));
     setOpen(false);
   };
   return (

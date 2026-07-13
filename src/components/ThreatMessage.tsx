@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { type Phase, surrealThreats, threats, universalThreats } from '../deadlineConfig';
 import type { TimeLeft } from '../hooks';
 
-function phrase(phase: Phase, time: TimeLeft) {
+function phrase(phase: Phase, time: TimeLeft, previous?: string) {
   const dynamic = [
     `Mancano ancora ${time.days} giorni. Per ora.`,
     `Hai perso altri ${time.minutes} minuti.`,
@@ -11,14 +11,15 @@ function phrase(phase: Phase, time: TimeLeft) {
     `Quando il countdown arriverà a zero, lei arriverà a te.`,
   ];
   const pool = [...threats[phase], ...universalThreats, ...surrealThreats, ...dynamic];
-  return pool[Math.floor(Math.random() * pool.length)];
+  const choices = pool.filter(message => message !== previous);
+  return choices[Math.floor(Math.random() * choices.length)];
 }
 export function ThreatMessage({ phase, time }: { phase: Phase; time: TimeLeft }) {
   const [message, setMessage] = useState(() => phrase(phase, time));
   const [id, setId] = useState(0);
   useEffect(() => {
     const next = () => {
-      setMessage(phrase(phase, time));
+      setMessage(current => phrase(phase, time, current));
       setId(x => x + 1);
     };
     const delay = 5000 + Math.random() * 6500;

@@ -23,14 +23,15 @@ const getTime = (date = deadline.date): TimeLeft => {
     seconds: Math.floor(total / 1000) % 60,
   };
 };
-export function useCountdown(date: string) {
+export function useCountdown(date: string, paused = false) {
   const [time, setTime] = useState(() => getTime(date));
   useEffect(() => {
+    if (paused) return;
     const update = () => setTime(getTime(date));
     update();
     const id = window.setInterval(update, 1000);
     return () => clearInterval(id);
-  }, [date]);
+  }, [date, paused]);
   return time;
 }
 export function useDeadlineSettings() {

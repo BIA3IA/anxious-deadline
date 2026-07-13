@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const baseMessages = [
   'Il gatto ha già consegnato.',
@@ -107,7 +107,7 @@ type Visit = {
   enterY: number;
 };
 
-function createVisit(): Visit {
+function createVisit(previousMessage?: string): Visit {
   const isMobile = window.matchMedia('(max-width: 600px)').matches;
   const edge: Edge = isMobile
     ? Math.random() < 0.5
@@ -115,7 +115,8 @@ function createVisit(): Visit {
       : 'right'
     : (['top', 'right', 'bottom', 'left'] as const)[Math.floor(Math.random() * 4)];
   const across = isMobile ? 24 + Math.random() * 52 : 30 + Math.random() * 40;
-  const message = messages[Math.floor(Math.random() * messages.length)];
+  const choices = messages.filter(message => message !== previousMessage);
+  const message = choices[Math.floor(Math.random() * choices.length)];
 
   if (edge === 'top') {
     return { message, edge, left: across, top: -2, rotation: 180, enterX: 0, enterY: -42 };
@@ -129,8 +130,16 @@ function createVisit(): Visit {
   return { message, edge, left: across, top: 102, rotation: 0, enterX: 0, enterY: 42 };
 }
 
-export function CatApparition({ reduced }: { reduced: boolean }) {
+export function CatApparition({
+  reduced,
+  onNineLives,
+}: {
+  reduced: boolean;
+  onNineLives?: () => void;
+}) {
   const [visit, setVisit] = useState<Visit | null>(null);
+  const taps = useRef(0);
+  const lastMessage = useRef<string | undefined>(undefined);
 
   const playMeow = () => {
     const AudioContextConstructor =
@@ -192,7 +201,9 @@ export function CatApparition({ reduced }: { reduced: boolean }) {
     const scheduleVisit = () => {
       showTimer = window.setTimeout(
         () => {
-          setVisit(createVisit());
+          const nextVisit = createVisit(lastMessage.current);
+          lastMessage.current = nextVisit.message;
+          setVisit(nextVisit);
           hideTimer = window.setTimeout(() => {
             setVisit(null);
             scheduleVisit();
@@ -208,6 +219,19 @@ export function CatApparition({ reduced }: { reduced: boolean }) {
       window.clearTimeout(hideTimer);
     };
   }, [reduced]);
+
+  useEffect(() => {
+    taps.current = 0;
+  }, [visit?.message]);
+
+  const handleClick = () => {
+    playMeow();
+    if (!visit || !onNineLives) return;
+    taps.current += 1;
+    if (taps.current < 9) return;
+    taps.current = 0;
+    onNineLives();
+  };
 
   return (
     <AnimatePresence>
@@ -228,7 +252,7 @@ export function CatApparition({ reduced }: { reduced: boolean }) {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           aria-live="polite"
           aria-label="Il gatto oracolo miagola"
-          onClick={playMeow}
+          onClick={handleClick}
         >
           <p>{visit.message}</p>
           <div className="oracle-cat" aria-hidden="true">

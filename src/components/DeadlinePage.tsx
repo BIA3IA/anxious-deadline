@@ -10,17 +10,20 @@ import { Countdown } from './Countdown';
 import { CursorEffect } from './CursorEffect';
 import { DeadlineSettingsPanel } from './DeadlineSettingsPanel';
 import { FinalSequence } from './FinalSequence';
+import { LateJumpscare } from './LateJumpscare';
+import { NineLivesSecret } from './NineLivesSecret';
 import { ThreatMessage } from './ThreatMessage';
 
 export function DeadlinePage() {
   const [settings, setSettings] = useDeadlineSettings();
-  const time = useCountdown(settings.date);
+  const [nineLivesActive, setNineLivesActive] = useState(false);
+  const time = useCountdown(settings.date, nineLivesActive);
   const phase = useDeadlinePhase(time);
   const reduced = useReducedMotion();
   const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
   const [anomaly, setAnomaly] = useState('');
   useEffect(() => {
-    if (reduced || phase === 'passed') return;
+    if (reduced || nineLivesActive || phase === 'passed') return;
     let timer: number;
     const schedule = () => {
       const [a, b] = deadline.anomalyEvery;
@@ -35,7 +38,12 @@ export function DeadlinePage() {
     };
     schedule();
     return () => clearTimeout(timer);
-  }, [reduced, phase]);
+  }, [reduced, nineLivesActive, phase]);
+  useEffect(() => {
+    if (!nineLivesActive) return;
+    const timeout = window.setTimeout(() => setNineLivesActive(false), 7000);
+    return () => window.clearTimeout(timeout);
+  }, [nineLivesActive]);
   const leave = () => setAnomaly('leave');
   const saveSettings = (next: typeof settings) => {
     setSettings(next);
@@ -100,11 +108,16 @@ export function DeadlinePage() {
       <p className="epitaph">Il tempo continua anche quando non stai guardando.</p>
       <AudioControl />
       <DeadlineSettingsPanel settings={settings} onSave={saveSettings} onReset={resetSettings} />
-      <CatApparition reduced={reduced} />
+      <LateJumpscare />
+      <CatApparition
+        reduced={reduced}
+        onNineLives={!nineLivesActive ? () => setNineLivesActive(true) : undefined}
+      />
       <CursorEffect pointer={pointer} reduced={reduced} />
       <AnimatePresence>
         {phase === 'passed' && <FinalSequence title={settings.title} />}
       </AnimatePresence>
+      <AnimatePresence>{nineLivesActive && <NineLivesSecret />}</AnimatePresence>
       {anomaly === 'leave' && <div className="leave-message">Dove credi di andare?</div>}
     </main>
   );

@@ -1,9 +1,17 @@
 export type Phase = 'distant' | 'near' | 'imminent' | 'critical' | 'final' | 'passed';
 export type DeadlineSettings = Pick<typeof deadline, 'title' | 'date'>;
 export const DEADLINE_STORAGE_KEY = 'l-esame-deadline-settings';
+
+function defaultDeadlineDate() {
+  const date = new Date();
+  date.setDate(date.getDate() + 7);
+  date.setHours(9, 0, 0, 0);
+  return date.toISOString();
+}
+
 export const deadline = {
   title: 'L’ESAME',
-  date: '2026-07-20T09:00:00',
+  date: defaultDeadlineDate(),
   thresholds: { near: 14, imminent: 7, critical: 3, finalHours: 24, lastHour: 1 },
   anomalyEvery: [16000, 36000] as [number, number],
 };
