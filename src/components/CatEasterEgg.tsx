@@ -108,8 +108,13 @@ type Visit = {
 };
 
 function createVisit(): Visit {
-  const edge = (['top', 'right', 'bottom', 'left'] as const)[Math.floor(Math.random() * 4)];
-  const across = 30 + Math.random() * 40;
+  const isMobile = window.matchMedia('(max-width: 600px)').matches;
+  const edge: Edge = isMobile
+    ? Math.random() < 0.5
+      ? 'left'
+      : 'right'
+    : (['top', 'right', 'bottom', 'left'] as const)[Math.floor(Math.random() * 4)];
+  const across = isMobile ? 24 + Math.random() * 52 : 30 + Math.random() * 40;
   const message = messages[Math.floor(Math.random() * messages.length)];
 
   if (edge === 'top') {

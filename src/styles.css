@@ -471,31 +471,18 @@ body {
 .cat-ear {
   position: absolute;
   top: -29px;
-  width: 0;
-  height: 0;
-  border-right: 22px solid transparent;
-  border-bottom: 42px solid #d988ff;
-  border-left: 22px solid transparent;
-  filter: drop-shadow(0 0 7px rgba(190, 72, 246, 0.95))
-    drop-shadow(0 0 16px rgba(133, 37, 191, 0.8));
-}
-.cat-ear::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: -16px;
-  width: 0;
-  height: 0;
-  border-right: 16px solid transparent;
-  border-bottom: 32px solid #20082d;
-  border-left: 16px solid transparent;
+  width: 38px;
+  height: 40px;
+  border: 2px solid rgba(205, 118, 248, 0.9);
+  background: #20082d;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .cat-ear-left {
-  left: 26px;
+  left: 7px;
   rotate: -12deg;
 }
 .cat-ear-right {
-  right: 26px;
+  right: 7px;
   rotate: 12deg;
 }
 .cat-eye {
