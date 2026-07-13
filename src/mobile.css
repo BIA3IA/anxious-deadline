@@ -111,6 +111,32 @@
     letter-spacing: 0.08em;
     line-height: 1.25;
   }
+
+  .final {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: max(72px, 14dvh) 20px 44px;
+  }
+
+  .final p {
+    margin: 0;
+    font-size: clamp(1.35rem, 7vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .final h2 {
+    max-width: 100%;
+    margin: clamp(28px, 7dvh, 52px) 0;
+    font-size: clamp(3.8rem, 19vw, 6rem);
+    line-height: 0.82;
+    overflow-wrap: anywhere;
+  }
+
+  .final small {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+  }
 }
 
 @media (max-width: 380px) {
