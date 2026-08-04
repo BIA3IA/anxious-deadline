@@ -37,7 +37,7 @@ npm run build
 
 Use **Settings** in the top-left corner to change the title or deadline. These values are stored in `localStorage`, so they remain available when you return to the page.
 
-The language control is next to the sound button. English is the default language; the current language is kept in `sessionStorage` for the browser session.
+The language control is next to the sound button. English is the default language; the selected language is stored in `localStorage`.
 
 ## Scripts
 
@@ -52,3 +52,7 @@ The language control is next to the sound button. English is the default languag
 ## Stack
 
 React, TypeScript, Vite, Framer Motion, and Biome.
+
+## Architecture
+
+See [docs/architecture.md](docs/architecture.md) for an overview of the hosting, HTTPS, and release flow.

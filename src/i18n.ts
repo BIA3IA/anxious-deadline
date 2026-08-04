@@ -57,7 +57,7 @@ export const copy = {
 
 export function getSavedLanguage(): Language {
   try {
-    return sessionStorage.getItem(LANGUAGE_STORAGE_KEY) === 'it' ? 'it' : 'en';
+    return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'it' ? 'it' : 'en';
   } catch {
     return 'en';
   }
@@ -68,7 +68,7 @@ export function useLanguage() {
   const setLanguage = (next: Language) => {
     setLanguageState(next);
     try {
-      sessionStorage.setItem(LANGUAGE_STORAGE_KEY, next);
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
     } catch {
       // The interface still works if storage is unavailable.
     }
