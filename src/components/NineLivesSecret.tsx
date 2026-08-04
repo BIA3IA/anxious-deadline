@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useMemo } from 'react';
+import type { Language } from '../i18n';
 
 const revelations = [
   'Il gatto ha corretto anche la tua ombra.',
@@ -44,13 +45,50 @@ const afterwords = [
   'Non era un gioco. Ma grazie per aver giocato.',
 ];
 
-export function NineLivesSecret() {
+const englishRevelations = [
+  'The cat marked your shadow too.',
+  'The ninth life was written in the margin.',
+  'You found the page that does not exist.',
+  'The calendar stopped pretending to be paper.',
+  'The answer was under the paw. Not anymore.',
+  'Every cat in the city received your name.',
+  'The bell rang in a room without doors.',
+  'The cat closed its eyes. Time did not.',
+  'You touched it nine times. Something answered ten.',
+  'Your next distraction has already taken attendance.',
+  'The date turned around to look at you properly.',
+  'The book purred. Do not open it.',
+  'The ninth paw does not appear in photographs.',
+  'You found the point where minutes change skin.',
+  'The corridor knows you arrived here by mistake.',
+  'An empty chair got the grade you wanted.',
+  'The cat left a comma inside your future.',
+  'The clock hands asked not to be named.',
+  'This was not the combination. It was an invitation.',
+  'Your notebook began to breathe softly.',
+];
+
+const englishAfterwords = [
+  'Tell no one where you found this life.',
+  'The tenth time will not be a secret.',
+  'Now the cat knows that you know.',
+  'Time will go back to pretending nothing happened.',
+  'Do not look at the calendar when the sound returns.',
+  'This page will not remember existing.',
+  'You left a trace you cannot erase.',
+  'The next answer might meow.',
+  'It was not a game. Thanks for playing anyway.',
+];
+
+export function NineLivesSecret({ language }: { language: Language }) {
+  const activeRevelations = language === 'it' ? revelations : englishRevelations;
+  const activeAfterwords = language === 'it' ? afterwords : englishAfterwords;
   const [revelation, afterword] = useMemo(
     () => [
-      revelations[Math.floor(Math.random() * revelations.length)],
-      afterwords[Math.floor(Math.random() * afterwords.length)],
+      activeRevelations[Math.floor(Math.random() * activeRevelations.length)],
+      activeAfterwords[Math.floor(Math.random() * activeAfterwords.length)],
     ],
-    [],
+    [activeAfterwords, activeRevelations],
   );
 
   return (

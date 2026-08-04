@@ -124,11 +124,17 @@
   }
 
   .audio,
+  .language-switcher,
   .settings-trigger {
     min-height: 44px;
     padding: 10px 12px;
     font-size: 0.84rem;
     letter-spacing: 0.1em;
+  }
+
+  .language-switcher {
+    top: 12px;
+    right: 112px;
   }
 
   .count-fire {
@@ -187,15 +193,16 @@
 
   .final h2 {
     max-width: 100%;
-    margin: clamp(28px, 7dvh, 52px) 0;
+    margin: clamp(28px, 7dvh, 52px) 0 clamp(48px, 10dvh, 76px);
     font-size: clamp(3.8rem, 19vw, 6rem);
-    line-height: 0.82;
+    line-height: 0.88;
     overflow-wrap: anywhere;
   }
 
   .final small {
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
+    max-width: min(90vw, 440px);
+    font-size: clamp(0.84rem, 3.8vw, 1rem);
+    letter-spacing: 0.14em;
     line-height: 1.4;
   }
 

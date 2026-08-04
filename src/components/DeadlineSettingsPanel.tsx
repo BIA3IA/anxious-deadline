@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { type FormEvent, useState } from 'react';
 import { type DeadlineSettings, deadline } from '../deadlineConfig';
+import { copy, type Language } from '../i18n';
 import './settings.css';
 
 function toLocalInput(date: string) {
@@ -13,10 +14,12 @@ export function DeadlineSettingsPanel({
   settings,
   onSave,
   onReset,
+  language,
 }: {
   settings: DeadlineSettings;
   onSave: (next: DeadlineSettings) => void;
   onReset: () => void;
+  language: Language;
 }) {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState(settings.title);
@@ -33,6 +36,7 @@ export function DeadlineSettingsPanel({
     setDate(toLocalInput(deadline.date));
     setOpen(false);
   };
+  const text = copy[language];
   return (
     <div className="settings">
       <button
@@ -41,7 +45,7 @@ export function DeadlineSettingsPanel({
         onClick={() => setOpen(!open)}
         aria-expanded={open}
       >
-        ⌁ impostazioni
+        ⌁ {text.settings}
       </button>
       <AnimatePresence>
         {open && (
@@ -53,11 +57,11 @@ export function DeadlineSettingsPanel({
             exit={{ opacity: 0, y: -8 }}
           >
             <label>
-              Titolo
+              {text.titleLabel}
               <input value={title} maxLength={24} onChange={e => setTitle(e.target.value)} />
             </label>
             <label>
-              Data e ora
+              {text.dateLabel}
               <input
                 type="datetime-local"
                 value={date}
@@ -66,12 +70,12 @@ export function DeadlineSettingsPanel({
               />
             </label>
             <div>
-              <button type="submit">sigilla la data</button>
+              <button type="submit">{text.save}</button>
               <button type="button" onClick={reset}>
-                ripristina
+                {text.reset}
               </button>
             </div>
-            <small>Salvata solo in questo browser.</small>
+            <small>{text.savedLocally}</small>
           </motion.form>
         )}
       </AnimatePresence>

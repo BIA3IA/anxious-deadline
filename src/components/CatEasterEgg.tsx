@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import { copy, type Language } from '../i18n';
 
 const baseMessages = [
   'Il gatto ha già consegnato.',
@@ -96,6 +97,85 @@ const messages = [
   ...catSubjects.flatMap(subject => catPredicates.map(predicate => `${subject} ${predicate}.`)),
 ];
 
+const englishBaseMessages = [
+  'The cat has already handed it in.',
+  'Do not look behind the pages.',
+  'Nine lives are not enough.',
+  'It studied while you slept.',
+  'It says the date is wrong.',
+  'The cat knows the answer. Not yours.',
+  'It marked your dream in red.',
+  'The clock only meows when you are late.',
+  'The pen knows where you hesitated.',
+  'You closed the book. The book did not.',
+  'Even cats fear Mondays.',
+  'The corridor outside the exam room is longer today.',
+  'Did you hear the bell? It has not rung yet.',
+  'The answers hid beneath the sofa.',
+  'That was not revision. It was goodbye.',
+  'The cat counted your coffees.',
+  'Your planner held its breath.',
+  'Someone underlined the silence.',
+  'Page 47 is waiting for you.',
+  'Do not turn around. It already did.',
+  'The alarm will ring even if you do not sleep.',
+  'There is a formula on the ceiling. Do not look at it.',
+  'Time does not pass. It watches you.',
+  'The cat says an answer is missing.',
+  'That noise was your last minute.',
+  'The keyboard remembers every deletion.',
+  'You studied enough to be uneasy.',
+  'The hours learned your name.',
+  'Your highlighter is still on.',
+  'The exam knows you are counting.',
+];
+
+const englishCatSubjects = [
+  'The cat',
+  'Its shadow',
+  'The empty bowl',
+  'The fur on the notebook',
+  'The paw on the calendar',
+  'The meow in the corridor',
+  'The bowl under the desk',
+  'The cat you do not own',
+  'The tail behind the door',
+  'The cat’s reflection',
+  'The library cat',
+  'Its ninth life',
+  'The cat in the picture',
+  'The paw on the glass',
+  'The cat you dreamed about',
+];
+
+const englishCatPredicates = [
+  'already read the solution',
+  'chose the chapter to sacrifice',
+  'is purring at the countdown',
+  'knows why the alarm rings before you wake up',
+  'hid an answer under the sofa',
+  'does not want to look at the date',
+  'left prints on the last page',
+  'heard you say tomorrow',
+  'is counting your breaths',
+  'asked the clock to slow down',
+  'does not believe in lunch breaks',
+  'found your favourite paragraph',
+  'says silence is a question',
+  'slept on the syllabus',
+  'is waiting for the wrong bell',
+  'knows the name of your next distraction',
+  'saw the door open on its own',
+  'has no intention of explaining itself',
+];
+
+const englishMessages = [
+  ...englishBaseMessages,
+  ...englishCatSubjects.flatMap(subject =>
+    englishCatPredicates.map(predicate => `${subject} ${predicate}.`),
+  ),
+];
+
 type Edge = 'top' | 'right' | 'bottom' | 'left';
 type Visit = {
   message: string;
@@ -107,7 +187,7 @@ type Visit = {
   enterY: number;
 };
 
-function createVisit(previousMessage?: string): Visit {
+function createVisit(messages: string[], previousMessage?: string): Visit {
   const isMobile = window.matchMedia('(max-width: 600px)').matches;
   const edge: Edge = isMobile
     ? Math.random() < 0.5
@@ -133,13 +213,17 @@ function createVisit(previousMessage?: string): Visit {
 export function CatApparition({
   reduced,
   onNineLives,
+  language,
 }: {
   reduced: boolean;
   onNineLives?: () => void;
+  language: Language;
 }) {
   const [visit, setVisit] = useState<Visit | null>(null);
   const taps = useRef(0);
   const lastMessage = useRef<string | undefined>(undefined);
+  const activeMessages = language === 'it' ? messages : englishMessages;
+  const text = copy[language];
 
   const playMeow = () => {
     const AudioContextConstructor =
@@ -201,7 +285,7 @@ export function CatApparition({
     const scheduleVisit = () => {
       showTimer = window.setTimeout(
         () => {
-          const nextVisit = createVisit(lastMessage.current);
+          const nextVisit = createVisit(activeMessages, lastMessage.current);
           lastMessage.current = nextVisit.message;
           setVisit(nextVisit);
           hideTimer = window.setTimeout(() => {
@@ -218,7 +302,7 @@ export function CatApparition({
       window.clearTimeout(showTimer);
       window.clearTimeout(hideTimer);
     };
-  }, [reduced]);
+  }, [activeMessages, reduced]);
 
   useEffect(() => {
     taps.current = 0;
@@ -251,7 +335,7 @@ export function CatApparition({
           exit={{ opacity: 0, x: visit.enterX * 0.6, y: visit.enterY * 0.6, scale: 0.92 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
           aria-live="polite"
-          aria-label="Il gatto oracolo miagola"
+          aria-label={text.catLabel}
           onClick={handleClick}
         >
           <p>{visit.message}</p>

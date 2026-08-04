@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Phase } from '../deadlineConfig';
 import type { TimeLeft } from '../hooks';
+import { copy, type Language } from '../i18n';
 
-const labels = ['GIORNI', 'ORE', 'MINUTI', 'SECONDI'] as const;
 function Unit({ value, label, reduced }: { value: number; label: string; reduced: boolean }) {
   const content = String(value).padStart(2, '0');
   return (
@@ -29,17 +29,21 @@ export function Countdown({
   time,
   phase,
   reduced,
+  language,
 }: {
   time: TimeLeft;
   phase: Phase;
   reduced: boolean;
+  language: Language;
 }) {
+  const text = copy[language];
+  const labels = [text.days, text.hours, text.minutes, text.seconds];
   const vals = [time.days, time.hours, time.minutes, time.seconds];
   return (
     <div
       className={`countdown ${phase}`}
       role="timer"
-      aria-label={`${time.days} giorni, ${time.hours} ore, ${time.minutes} minuti, ${time.seconds} secondi`}
+      aria-label={text.timerLabel(time.days, time.hours, time.minutes, time.seconds)}
     >
       <div className="fire count-fire" aria-hidden="true">
         <i />

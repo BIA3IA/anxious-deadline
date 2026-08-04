@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion';
-export function FinalSequence({ title }: { title: string }) {
+import { copy, type Language } from '../i18n';
+
+export function FinalSequence({ title, language }: { title: string; language: Language }) {
+  const text = copy[language];
   return (
     <motion.div
       className="final"
@@ -12,7 +15,7 @@ export function FinalSequence({ title }: { title: string }) {
         animate={{ opacity: [0, 0, 1], scale: 1 }}
         transition={{ duration: 4 }}
       >
-        È arrivata.
+        {text.finalArrival}
       </motion.p>
       <motion.h2
         initial={{ opacity: 0 }}
@@ -22,7 +25,7 @@ export function FinalSequence({ title }: { title: string }) {
         {title}
       </motion.h2>
       <motion.small initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 7 }}>
-        Non c’è più tempo.
+        {text.finalTime}
       </motion.small>
     </motion.div>
   );

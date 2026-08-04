@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-export function AudioControl() {
+import { copy, type Language } from '../i18n';
+
+export function AudioControl({ language }: { language: Language }) {
   const [on, setOn] = useState(false);
   const audio = useRef<AudioContext | null>(null);
   useEffect(() => {
@@ -38,15 +40,16 @@ export function AudioControl() {
     audio.current = a;
     setOn(true);
   };
+  const text = copy[language];
   return (
     <button
       type="button"
       className="audio"
       onClick={toggle}
       aria-pressed={on}
-      aria-label="Attiva o disattiva il suono"
+      aria-label={text.soundLabel}
     >
-      {on ? '◉' : '○'} <span>{on ? 'silenzio' : 'suono'}</span>
+      {on ? '◉' : '○'} <span>{on ? text.soundOff : text.soundOn}</span>
     </button>
   );
 }

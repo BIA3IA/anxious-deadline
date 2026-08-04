@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { deadline, resetDeadlineSettings, saveDeadlineSettings } from '../deadlineConfig';
 import { useCountdown, useDeadlinePhase, useDeadlineSettings, useReducedMotion } from '../hooks';
+import { copy, useLanguage } from '../i18n';
 import { Atmosphere } from './Atmosphere';
 import { AudioControl } from './AudioControl';
 import { BackgroundAnomalies } from './BackgroundAnomalies';
@@ -15,6 +16,8 @@ import { NineLivesSecret } from './NineLivesSecret';
 import { ThreatMessage } from './ThreatMessage';
 
 export function DeadlinePage() {
+  const [language, setLanguage] = useLanguage();
+  const text = copy[language];
   const [settings, setSettings] = useDeadlineSettings();
   const [nineLivesActive, setNineLivesActive] = useState(false);
   const time = useCountdown(settings.date, nineLivesActive);
@@ -22,6 +25,9 @@ export function DeadlinePage() {
   const reduced = useReducedMotion();
   const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
   const [anomaly, setAnomaly] = useState('');
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
   useEffect(() => {
     if (reduced || nineLivesActive || phase === 'passed') return;
     let timer: number;
@@ -53,7 +59,7 @@ export function DeadlinePage() {
     resetDeadlineSettings();
     setSettings({ title: deadline.title, date: deadline.date });
   };
-  const formattedDate = new Intl.DateTimeFormat('it-IT', {
+  const formattedDate = new Intl.DateTimeFormat(text.dateLocale, {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -85,7 +91,7 @@ export function DeadlinePage() {
           } as React.CSSProperties
         }
       >
-        <ThreatMessage phase={phase} time={time} />
+        <ThreatMessage phase={phase} time={time} language={language} />
         <motion.h1
           className="title"
           animate={
@@ -102,23 +108,39 @@ export function DeadlinePage() {
           <i />
           <i />
         </div>
-        <Countdown time={time} phase={phase} reduced={reduced} />
+        <Countdown time={time} phase={phase} reduced={reduced} language={language} />
         <p className="date">{formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1)}</p>
       </section>
-      <p className="epitaph">Il tempo continua anche quando non stai guardando.</p>
-      <AudioControl />
-      <DeadlineSettingsPanel settings={settings} onSave={saveSettings} onReset={resetSettings} />
+      <p className="epitaph">{text.epitaph}</p>
+      <AudioControl language={language} />
+      <button
+        type="button"
+        className="language-switcher"
+        onClick={() => setLanguage(language === 'en' ? 'it' : 'en')}
+        aria-label={language === 'en' ? 'Switch to Italian' : 'Passa all’inglese'}
+      >
+        {language === 'en' ? 'IT' : 'EN'}
+      </button>
+      <DeadlineSettingsPanel
+        settings={settings}
+        onSave={saveSettings}
+        onReset={resetSettings}
+        language={language}
+      />
       <LateJumpscare />
       <CatApparition
         reduced={reduced}
         onNineLives={!nineLivesActive ? () => setNineLivesActive(true) : undefined}
+        language={language}
       />
       <CursorEffect pointer={pointer} reduced={reduced} />
       <AnimatePresence>
-        {phase === 'passed' && <FinalSequence title={settings.title} />}
+        {phase === 'passed' && <FinalSequence title={settings.title} language={language} />}
       </AnimatePresence>
-      <AnimatePresence>{nineLivesActive && <NineLivesSecret />}</AnimatePresence>
-      {anomaly === 'leave' && <div className="leave-message">Dove credi di andare?</div>}
+      <AnimatePresence>
+        {nineLivesActive && <NineLivesSecret language={language} />}
+      </AnimatePresence>
+      {anomaly === 'leave' && <div className="leave-message">{text.leaveMessage}</div>}
     </main>
   );
 }
