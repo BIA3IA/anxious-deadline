@@ -5,7 +5,7 @@ export function FinalSequence({ title, language }: { title: string; language: La
   const text = copy[language];
   return (
     <motion.div
-      className="final"
+      className="final-sequence"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
