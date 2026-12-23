@@ -179,19 +179,19 @@
     line-height: 1.4;
   }
 
-  .final {
+  .final-sequence {
     justify-content: flex-start;
     overflow-y: auto;
     padding: max(72px, 14dvh) 20px 44px;
   }
 
-  .final p {
+  .final-sequence p {
     margin: 0;
     font-size: clamp(1.35rem, 7vw, 2rem);
     line-height: 1.2;
   }
 
-  .final h2 {
+  .final-sequence h2 {
     max-width: 100%;
     margin: clamp(28px, 7dvh, 52px) 0 clamp(48px, 10dvh, 76px);
     font-size: clamp(3.8rem, 19vw, 6rem);
@@ -199,7 +199,7 @@
     overflow-wrap: anywhere;
   }
 
-  .final small {
+  .final-sequence small {
     max-width: min(90vw, 440px);
     font-size: clamp(0.84rem, 3.8vw, 1rem);
     letter-spacing: 0.14em;
